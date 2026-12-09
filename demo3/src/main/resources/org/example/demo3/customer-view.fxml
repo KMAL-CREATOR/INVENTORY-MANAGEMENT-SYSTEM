@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.demo3.CustomerController"
+            styleClass="root-pane"
+            prefWidth="1240" prefHeight="780">
+
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="10" fillHeight="false">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="CUSTOMER STOREFRONT" styleClass="header-title"/>
+                    <Label text="CUSTOMER MODE" styleClass="badge-customer"/>
+                </HBox>
+                <Label text="Explore visual product cards by category • Cart &amp; checkout flow • Live purchase history"
+                       styleClass="header-subtitle"/>
+            </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label fx:id="lblAvatar" text="?" styleClass="avatar-circle"/>
+                <Label fx:id="lblHeaderName" text="Customer" styleClass="header-user-name"/>
+            </HBox>
+            <Button fx:id="btnReport" text="My Orders" onAction="#handleToggleReport" styleClass="btn-header"/>
+            <Button fx:id="btnCart" text="Cart" onAction="#handleToggleCart" styleClass="btn-header"/>
+            <Button text="↻" onAction="#handleRefreshCatalog" styleClass="btn-icon">
+                <tooltip>
+                    <Tooltip text="Refresh catalog"/>
+                </tooltip>
+            </Button>
+            <Button fx:id="btnTheme" text="☾" onAction="#handleToggleTheme" styleClass="btn-icon">
+                <tooltip>
+                    <Tooltip text="Toggle dark mode"/>
+                </tooltip>
+            </Button>
+            <Button text="Log Out" onAction="#handleSwitchRole" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane fx:id="mainSplit" dividerPositions="0.64">
+            <padding>
+                <Insets top="14" right="16" bottom="14" left="16"/>
+            </padding>
+
+            <VBox styleClass="card" spacing="10">
+                <Label text="Products Showcase by Category" styleClass="section-title"/>
+
+                <FlowPane fx:id="categoryChipsPane" hgap="8" vgap="8" styleClass="category-chips-bar"/>
+
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <StackPane HBox.hgrow="ALWAYS">
+                        <TextField fx:id="txtSearch"
+                                   promptText="Search product by name, SKU, or category..."
+                                   styleClass="search-input"/>
+                        <Button text="✕"
+                                onAction="#handleClearSearch"
+                                styleClass="clear-search-btn"
+                                StackPane.alignment="CENTER_RIGHT">
+                            <StackPane.margin>
+                                <Insets right="6"/>
+                            </StackPane.margin>
+                        </Button>
+                    </StackPane>
+                    <Button text="Search" onAction="#handleSearch" styleClass="btn-primary, search-btn"/>
+                    <CheckBox fx:id="chkInStockOnly"
+                              text="In Stock Only"
+                              onAction="#handleFilterChanged"
+                              styleClass="stock-toggle"/>
+                </HBox>
+
+                <ScrollPane fx:id="catalogScrollPane" fitToWidth="true" styleClass="catalog-scroll" VBox.vgrow="ALWAYS">
+                    <TilePane fx:id="productsTilePane" hgap="14" vgap="14">
+                        <padding>
+                            <Insets top="4" right="4" bottom="8" left="4"/>
+                        </padding>
+                    </TilePane>
+                </ScrollPane>
+            </VBox>
+
+            <VBox fx:id="sidePanel" spacing="12" minWidth="400">
+                <VBox fx:id="cartPane" styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Your Order" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Label fx:id="lblOrderStatus" text="Empty" styleClass="status-pill, pill-empty"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+                        <Label text="Ordering as" styleClass="muted-text"/>
+                        <TextField fx:id="txtCustomerName" editable="false" focusTraversable="false"
+                                   styleClass="customer-readonly" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <ListView fx:id="cartListView" styleClass="cart-list" VBox.vgrow="ALWAYS"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label fx:id="lblCartSummary" text="0 units" styleClass="muted-text" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Label fx:id="lblCartTotal" text="\$0.00" styleClass="cart-total"/>
+                    </HBox>
+
+                    <Button text="Place Order" onAction="#handleConfirmAndBuy"
+                            styleClass="btn-success, btn-checkout" maxWidth="Infinity"/>
+
+                    <Button text="Clear Order" onAction="#handleClearOrder"
+                            styleClass="btn-secondary" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox fx:id="reportPane" styleClass="card" spacing="12" VBox.vgrow="ALWAYS" visible="false" managed="false">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="My Orders" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Refresh" onAction="#handleRefreshPurchases" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <VBox styleClass="stat-card" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label text="Orders" styleClass="stat-card-label"/>
+                            <Label fx:id="lblStatOrders" text="0" styleClass="stat-card-value"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label text="Total spent" styleClass="stat-card-label"/>
+                            <Label fx:id="lblStatSpent" text="\$0.00" styleClass="stat-card-value"/>
+                        </VBox>
+                        <VBox styleClass="stat-card" spacing="2" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label text="In progress" styleClass="stat-card-label"/>
+                            <Label fx:id="lblStatPending" text="0" styleClass="stat-card-value"/>
+                        </VBox>
+                    </HBox>
+
+                    <TabPane fx:id="ordersTabPane" styleClass="report-tabs"
+                             tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                        <tabs>
+                            <Tab text="Orders" closable="false">
+                                <content>
+                                    <ScrollPane fitToWidth="true" styleClass="catalog-scroll">
+                                        <VBox fx:id="ordersBox" spacing="12">
+                                            <padding>
+                                                <Insets top="4" right="4" bottom="8" left="2"/>
+                                            </padding>
+                                        </VBox>
+                                    </ScrollPane>
+                                </content>
+                            </Tab>
+                            <Tab fx:id="receiptTab" text="Receipt" closable="false">
+                                <content>
+                                    <VBox>
+                                        <TextArea fx:id="txtReceiptArea" editable="false" wrapText="true"
+                                                  styleClass="receipt-area" VBox.vgrow="ALWAYS"/>
+                                    </VBox>
+                                </content>
+                            </Tab>
+                        </tabs>
+                    </TabPane>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox fx:id="statusBar" styleClass="status-bar" alignment="CENTER_LEFT" spacing="8">
+            <Label fx:id="lblStatusIcon" text="i" styleClass="status-icon"/>
+            <Label fx:id="lblStatus" text="Ready to shop." styleClass="status-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

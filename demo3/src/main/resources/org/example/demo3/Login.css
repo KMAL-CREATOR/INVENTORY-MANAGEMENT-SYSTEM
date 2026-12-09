@@ -1,0 +1,203 @@
+.shop-root {
+    -fx-background-color: #ffffff;
+}
+
+.shop-hero {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #1e40af 0%, #4f46e5 60%, #7c3aed 100%);
+}
+
+.hero-logo {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-min-width: 48;
+    -fx-pref-width: 48;
+    -fx-max-width: 48;
+    -fx-min-height: 48;
+    -fx-pref-height: 48;
+    -fx-max-height: 48;
+}
+
+.hero-brand-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.hero-headline {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+}
+
+.hero-sub {
+    -fx-text-fill: #dbeafe;
+    -fx-font-size: 16px;
+}
+
+.hero-section-label {
+    -fx-text-fill: #c7d2fe;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.hero-chip {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 999;
+}
+
+.chip-elec {
+    -fx-background-color: #e0f2fe;
+    -fx-text-fill: #0369a1;
+}
+
+.chip-perf {
+    -fx-background-color: #f3e8ff;
+    -fx-text-fill: #6d28d9;
+}
+
+.chip-furn {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.chip-make {
+    -fx-background-color: #fce7f3;
+    -fx-text-fill: #be185d;
+}
+
+.hero-check {
+    -fx-background-color: rgba(255, 255, 255, 0.20);
+    -fx-background-radius: 999;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-min-width: 24;
+    -fx-pref-width: 24;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-alignment: center;
+}
+
+.hero-feature-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.hero-feature-text {
+    -fx-text-fill: #dbeafe;
+    -fx-font-size: 13px;
+}
+
+.hero-footer {
+    -fx-text-fill: #c7d2fe;
+    -fx-font-size: 12px;
+}
+
+.shop-form-side {
+    -fx-background-color: #ffffff;
+}
+
+.form-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.form-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14.5px;
+}
+
+.seg {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+}
+
+.seg-btn {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 0 9 0;
+    -fx-cursor: hand;
+}
+
+.seg-btn:selected {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #0f172a;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 6, 0, 0, 1);
+}
+
+.field-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.login-input {
+    -fx-background-color: #f8fafc;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 12 14 12 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.login-input:focused {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-border-color: #2563eb;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.14), 8, 0, 0, 0);
+}
+
+.login-submit-btn {
+    -fx-pref-height: 48;
+    -fx-font-size: 14.5px;
+    -fx-background-radius: 12;
+}
+
+.form-switch-text {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.shop-link {
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.shop-link:hover {
+    -fx-text-fill: #1d4ed8;
+}
+
+.login-inline-status {
+    -fx-background-color: #fef2f2;
+    -fx-background-radius: 10;
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 10;
+    -fx-padding: 11 14 11 14;
+}
+
+.login-status-label {
+    -fx-text-fill: #b91c1c;
+    -fx-font-size: 12.5px;
+}
+
+.staff-note {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}

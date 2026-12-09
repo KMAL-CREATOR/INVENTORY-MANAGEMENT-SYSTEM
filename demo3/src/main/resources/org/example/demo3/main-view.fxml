@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.demo3.MainController"
+            styleClass="root-pane"
+            prefWidth="1180" prefHeight="760">
+
+    <!-- الشريط العلوي والإحصائيات -->
+    <top>
+        <VBox spacing="12">
+            <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="INVENTORY MANAGEMENT SYSTEM" styleClass="header-title"/>
+                    <Label text="HashMap Inventory • FIFO Order Queue • MySQL Persistence • Reports"
+                           styleClass="header-subtitle"/>
+                </VBox>
+                <Button text="Reload DB" onAction="#handleReloadDB" styleClass="btn-secondary"/>
+            </HBox>
+
+            <HBox spacing="12">
+                <padding>
+                    <Insets left="16" right="16"/>
+                </padding>
+
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="TOTAL ITEMS" styleClass="stat-label"/>
+                    <Label fx:id="lblTotalItems" text="0" styleClass="stat-value"/>
+                </VBox>
+
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="INVENTORY VALUE" styleClass="stat-label"/>
+                    <Label fx:id="lblTotalValue" text="\$0.00" styleClass="stat-value"/>
+                </VBox>
+
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="LOW STOCK" styleClass="stat-label"/>
+                    <Label fx:id="lblLowStock" text="0" styleClass="stat-value"/>
+                </VBox>
+
+                <VBox styleClass="card" spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="QUEUED ORDERS" styleClass="stat-label"/>
+                    <Label fx:id="lblQueueCount" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- المحتوى الرئيسي -->
+    <center>
+        <SplitPane dividerPositions="0.58">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+
+            <!-- النصف الأيسر: جدول المنتجات وإدارتها -->
+            <VBox styleClass="card" spacing="10">
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtSearch" promptText="Search by SKU or Name..." HBox.hgrow="ALWAYS"/>
+                    <Button text="Search" onAction="#handleSearch" styleClass="btn-secondary"/>
+                    <Button text="Low Stock Only" onAction="#handleFilterLowStock" styleClass="btn-warning"/>
+                    <Button text="All" onAction="#handleShowAll" styleClass="btn-secondary"/>
+                </HBox>
+
+                <TableView fx:id="itemTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colItemId" text="SKU" prefWidth="95"/>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="170"/>
+                        <TableColumn fx:id="colCategory" text="Category" prefWidth="105"/>
+                        <TableColumn fx:id="colPrice" text="Price" prefWidth="80"/>
+                        <TableColumn fx:id="colQuantity" text="Qty" prefWidth="65"/>
+                        <TableColumn fx:id="colReorder" text="Reorder" prefWidth="75"/>
+                    </columns>
+                </TableView>
+
+                <Separator/>
+
+                <Label text="Add / Update Item" styleClass="section-title"/>
+                <GridPane hgap="8" vgap="8">
+                    <TextField fx:id="txtSku" promptText="SKU (e.g. ITM-101)" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtName" promptText="Item Name" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtCategory" promptText="Category" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+                    <TextField fx:id="txtPrice" promptText="Price" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtQty" promptText="Quantity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtReorder" promptText="Reorder Level" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="8">
+                    <Button text="Save Item" onAction="#handleSaveItem" styleClass="btn-primary"/>
+                    <Button text="Update Stock" onAction="#handleUpdateStock" styleClass="btn-warning"/>
+                    <Button text="Delete Selected" onAction="#handleDeleteItem" styleClass="btn-danger"/>
+                </HBox>
+            </VBox>
+
+            <!-- النصف الأيمن: طابور الطلبات والتقارير -->
+            <VBox spacing="12">
+                <!-- قسم طابور الطلبات -->
+                <VBox styleClass="card" spacing="8" VBox.vgrow="ALWAYS">
+                    <Label text="Order Queue (FIFO)" styleClass="section-title"/>
+
+                    <HBox spacing="8">
+                        <TextField fx:id="txtCustomerName" promptText="Customer Name" HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="txtOrderSku" promptText="Item SKU" prefWidth="120"/>
+                        <TextField fx:id="txtOrderQty" promptText="Qty" prefWidth="75"/>
+                    </HBox>
+
+                    <HBox spacing="8">
+                        <Button text="Add Line" onAction="#handleAddOrderLine" styleClass="btn-secondary"/>
+                        <Button text="Place Order in Queue" onAction="#handlePlaceOrder" styleClass="btn-primary"/>
+                        <Button text="Clear Draft" onAction="#handleClearDraft" styleClass="btn-secondary"/>
+                    </HBox>
+
+                    <Label fx:id="lblDraftSummary" text="Draft Lines: 0 | Total: $0.00" styleClass="stat-label"/>
+
+                    <ListView fx:id="queueListView" VBox.vgrow="ALWAYS"/>
+
+                    <HBox spacing="8">
+                        <Button text="Peek Next" onAction="#handlePeekOrder" styleClass="btn-secondary"/>
+                        <Button text="Process Next Order" onAction="#handleProcessNextOrder" styleClass="btn-success" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <!-- قسم التقارير -->
+                <VBox styleClass="card" spacing="8" prefHeight="230">
+                    <Label text="Reports &amp; Export" styleClass="section-title"/>
+
+                    <HBox spacing="8">
+                        <Button text="Stock Report" onAction="#handleStockReport" styleClass="btn-secondary"/>
+                        <Button text="Low Stock Report" onAction="#handleLowStockReport" styleClass="btn-secondary"/>
+                        <Button text="Sales Report" onAction="#handleSalesReport" styleClass="btn-secondary"/>
+                        <Button text="Export CSV" onAction="#handleExportCSV" styleClass="btn-primary"/>
+                    </HBox>
+
+                    <TextArea fx:id="txtReportArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- شريط الحالة السفلي -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <Label fx:id="lblStatus" text="Ready." styleClass="status-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
